@@ -1,0 +1,14 @@
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\bin\Debug\net8.0\CA2_Words.exe
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\bin\Debug\net8.0\CA2_Words.deps.json
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\bin\Debug\net8.0\CA2_Words.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\bin\Debug\net8.0\CA2_Words.dll
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\bin\Debug\net8.0\CA2_Words.pdb
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.dll
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\refint\CA2_Words.dll
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.pdb
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\CA2_Words.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Desktop\IBA_Folder\Task_2\CA2_Words\CA2_Words\obj\Debug\net8.0\ref\CA2_Words.dll
