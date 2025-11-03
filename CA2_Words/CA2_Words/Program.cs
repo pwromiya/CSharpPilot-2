@@ -1,5 +1,4 @@
-﻿using System;
-using CA2_Words;
+﻿using CA2_Words;
 
 class Program
 {

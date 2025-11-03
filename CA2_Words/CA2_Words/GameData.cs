@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace CA2_Words
+﻿namespace CA2_Words
 {
     internal class GameData
     {

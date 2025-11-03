@@ -9,6 +9,11 @@
       "CA2_Words/1.0.0": {
         "runtime": {
           "CA2_Words.dll": {}
+        },
+        "resources": {
+          "ru/CA2_Words.resources.dll": {
+            "locale": "ru"
+          }
         }
       }
     }

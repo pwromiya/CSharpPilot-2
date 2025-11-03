@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CA2_Words")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ece9ee704fa00e42de5464eca9532c56b47a27d9")]
 [assembly: System.Reflection.AssemblyProductAttribute("CA2_Words")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CA2_Words")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

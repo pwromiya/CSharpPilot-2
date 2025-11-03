@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using CA2_Words.Properties;
+using System.Globalization;
 using System.Text.Json;
-using System.Threading;
-using System.Timers;
 using Timer = System.Timers.Timer;
 
 
@@ -18,10 +15,6 @@ namespace CA2_Words
         private bool isRussian = true;
         private readonly HashSet<string> usedWords = new HashSet<string>();
 
-
-        private string lang(string ru, string en) => isRussian ? ru : en;
-
-
         private string playerName1;
         private string playerName2;
 
@@ -31,32 +24,43 @@ namespace CA2_Words
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-            // Обработчики закрытия приложения
+            // Application close handlers
             Console.CancelKeyPress += (sender, e) =>
             {
-                // Засчитываем поражение текущему игроку
+                // We count the loss to the current player for interrupting the game
                 AddScore(currentPlayer == 1 ? playerName2 : playerName1);
                 SaveData();
-                Console.WriteLine(lang($"Игра прервана, проиграл игрок ({currentPlayer}) {(currentPlayer == 1? playerName1 : playerName2)}.", $"The game was interrupted, the player ({currentPlayer}), named {(currentPlayer == 1 ? playerName1 : playerName2)} lost."));
+                Console.WriteLine($"{Resources.Player} {(currentPlayer == 1 ? playerName1 : playerName2)} ({currentPlayer}) {Resources.LoseByInterrupt}");
                 Environment.Exit(0);
             };
 
             AppDomain.CurrentDomain.ProcessExit += (sender, e) =>
             {
-                // Засчитываем поражение текущему игроку
+                // We count the loss to the current player as an exit
                 AddScore(currentPlayer == 1 ? playerName2 : playerName1);
                 SaveData();
             };
 
-            // Выбор языка
+            // Language selection
             Console.WriteLine("Выберите язык / Choose language:");
             Console.WriteLine("1. Русский\n2. English (By default)");
             Console.Write("> ");
             string langChoice = Console.ReadLine();
             isRussian = langChoice == "1";
+
+
+            if (isRussian)
+            {
+                Resources.Culture = new CultureInfo("ru-RU");
+            }
+            else
+            {
+                Resources.Culture = new CultureInfo("en-US");
+            }
+
             Console.Clear();
 
-            // Ввод имен игроков
+            // Entering player names
             playerName1 = ReadPlayerName(1);
             Console.Clear();
 
@@ -65,7 +69,7 @@ namespace CA2_Words
             {
                 if (playerName2 == playerName1)
                 {
-                    Console.WriteLine(lang("Нельзя ввести имя первого игрока", "Cannot enter first player name"));
+                    Console.WriteLine(Resources.SameNameEror);
                 }
                 playerName2 = ReadPlayerName(2);
 
@@ -73,12 +77,16 @@ namespace CA2_Words
             Console.Clear();
 
 
-            // Загрузка данных из файла
+            // Loading data from a file
             LoadData();
 
-            Console.WriteLine(lang("=== Игра в Слова ===", "=== Word Game ==="));
-            Console.WriteLine(lang("Предусмотрены такие команды:\n/show-words – показать все введенные обоими пользователями слова в текущей игре;\n/score – показать общий счет по играм для текущих игроков;\n/total-score – показать общий счет для всех игроков.  ", ""));
-            Console.WriteLine(lang("Введите начальное слово (8-30 букв)", "Enter a base word (8-30 letters)"));
+            Console.WriteLine(Resources.GameName);
+            Console.WriteLine(Resources.CommandInfo);
+            Console.WriteLine(Resources.CommandShowWords);
+            Console.WriteLine(Resources.CommandScore);
+            Console.WriteLine(Resources.CommandTotalScore);
+            Console.WriteLine(Resources.Rules);
+
             Console.Write("> ");
 
             string baseWord;
@@ -89,97 +97,84 @@ namespace CA2_Words
                 if (baseWord.Length >= 8 && baseWord.Length <= 30 && baseWord.All(char.IsLetter))
                     break;
                 else
-                    Console.WriteLine(lang("Недопустимая длина слова или используются недопустимые символы",
-                                           "Invalid length or characters"));
+                    Console.WriteLine(Resources.LenEror);
             }
 
-            Console.WriteLine(lang($"Базовое слово: {baseWord}", $"Base word: {baseWord}"));
-
+            Console.WriteLine($"{Resources.BaseWord}: {baseWord}");
 
             bool isGameRunning = true;
 
             while (isGameRunning)
             {
-                Console.WriteLine(lang(
-                    $"Игрок ({currentPlayer}) {(currentPlayer == 1? playerName1 : playerName2)}, у вас 10 секунд на ввод слова:",
-                    $"Player ({currentPlayer}) {(currentPlayer == 1 ? playerName1 : playerName2)}, you have 10 seconds to enter a word:"
-                ));
+                Console.WriteLine($"{Resources.Player} {(currentPlayer == 1 ? playerName1 : playerName2)} ({currentPlayer}){Resources.TimeWarning}");
 
                 string currentWord = null;
 
-                // Таймер на 10 секунд
+                // 10 second timer
                 using (Timer timer = new Timer(10000))
                 {
                     timer.Elapsed += (sender, args) =>
                     {
                         timer.Stop();
-                        Console.WriteLine(lang(
-                            $"Время вышло! Игрок ({currentPlayer}) {(currentPlayer == 1 ? playerName1 : playerName2)} проиграл.",
-                            $"Time is up! Player ({currentPlayer}) {(currentPlayer == 1 ? playerName1 : playerName2)} loses."
-                        ));
+                        Console.WriteLine($"{Resources.Player} {(currentPlayer == 1 ? playerName1 : playerName2)} ({currentPlayer}) {Resources.LoseByTime}");
                         timeOut = true;
-                        //Environment.Exit(0); // мгновенный выход
                     };
 
                     timer.AutoReset = false;
                     timer.Start();
 
-                    // Ввод слова
+                    // Entering a word
                     currentWord = ReadWord();
 
                     timer.Stop();
 
                     if (timeOut)
                     {
-                        AddScore(currentPlayer == 1 ? playerName2 : playerName1); // поражение текущего игрока
+                        AddScore(currentPlayer == 1 ? playerName2 : playerName1); // Current player's defeat by time
                         SaveData();
                         break;
                     }
 
-                    // Обработка команд
+                    // Command Processing
                     if (currentWord.StartsWith("/"))
                     {
                         ProcessCommand(currentWord);
                         continue;
                     }
 
-                    // Проверка слова
+                    // Word check
                     if (string.IsNullOrEmpty(currentWord) || !IsWordFromBase(currentWord, baseWord) || usedWords.Contains(currentWord))
                     {
-                        Console.WriteLine(lang(
-                            $"Игрок ({currentPlayer}) {(currentPlayer == 1 ? playerName1 : playerName2)} ввел неверное слово. Проигрыш!",
-                            $"Player ({currentPlayer}) {(currentPlayer == 1 ? playerName1 : playerName2)} entered an invalid word. You lose!"
-                        ));
-                        break; // выход из игры
+                        Console.WriteLine($"{Resources.Player} {(currentPlayer == 1 ? playerName1 : playerName2)} ({currentPlayer}) {Resources.LoseByWord}");
+                        break; // Quitting the game
                     }
 
                     usedWords.Add(currentWord);
-                    currentPlayer = currentPlayer == 1 ? 2 : 1; // смена игрока
+                    currentPlayer = currentPlayer == 1 ? 2 : 1; // Player change
                 }
             }
-
-            Console.WriteLine(lang("\nИгра окончена!", "\nGame over!"));
+            Console.WriteLine(Resources.GameEnd);
         }
 
 
-        // Ввод имени игрока
+        // Entering a player name
         private string ReadPlayerName(int playerNumber)
         {
-            Console.WriteLine(lang($"Игрок {playerNumber} введите свое имя (буквы, цифры, \"_\"):", $"Player {playerNumber}, enter your name (letters, digits, \"_\")"));
+            Console.WriteLine($"{Resources.Player} ({playerNumber}) {Resources.EnterNameRules}");
             while (true)
             {
                 string name = Console.ReadLine()?.Trim() ?? "";
                 if (IsValidName(name))
                     return name;
                 else
-                    Console.WriteLine(lang("Введите допустимое имя", "Enter a valid name"));
+                    Console.WriteLine(Resources.EnterValidName);
             }
         }
 
 
 
 
-        // Проверка допустимо ли имя игрока
+        // Checking if a player's name is valid
         private bool IsValidName(string name)
         {
             name = name.Trim();
@@ -187,14 +182,14 @@ namespace CA2_Words
             {
                 if (!(char.IsLetter(c) || char.IsDigit(c) || c == '_'))
                 {
-                    return false; // нашли недопустимый символ
+                    return false; // found an invalid character
                 }
             }
-            return name.Length > 0; // если строка не пустая — имя допустимо
+            return name.Length > 0; // If the string is not empty, the name is valid.
         }
 
 
-        // Функция для посимвольного ввода слова
+        // Function for entering a word character by character
         private string ReadWord()
         {
             string input = "";
@@ -224,7 +219,7 @@ namespace CA2_Words
             return input.Trim().ToLower();
         }
 
-        // Проверка, состоит ли слово из букв базового слова
+        // Checking if a word consists of the letters of a base word
         private bool IsWordFromBase(string currentWord, string baseWord)
         {
             var baseLetters = baseWord.GroupBy(c => c).ToDictionary(g => g.Key, g => g.Count());
@@ -238,7 +233,7 @@ namespace CA2_Words
         }
 
 
-        // Метод загрузки данных
+        // Data loading method
         private void LoadData()
         {
             if (File.Exists(fileName))
@@ -250,7 +245,7 @@ namespace CA2_Words
                 }
                 catch
                 {
-                    data = new GameData(); // если файл поврежден
+                    data = new GameData(); // if the file is damaged
                 }
             }
             else
@@ -259,7 +254,7 @@ namespace CA2_Words
             }
         }
 
-        // Метод сохранения данных
+        // Data saving method
         private void SaveData()
         {
             try
@@ -269,11 +264,11 @@ namespace CA2_Words
             }
             catch (Exception ex)
             {
-                Console.WriteLine(lang("Ошибка при сохранении данных: ", "Error saving data: ") + ex.Message);
+                Console.WriteLine(Resources.SavingEror + ex.Message);
             }
         }
 
-        // Метод добавления счета
+        // Account adding method
         private void AddScore(string player)
         {
             if (data.PlayerScores.ContainsKey(player))
@@ -282,13 +277,13 @@ namespace CA2_Words
                 data.PlayerScores[player] = 1;
         }
 
-        // Определение и выполнение введенной команды
+        // Identifying and executing the entered command
         private void ProcessCommand(string cmd)
         {
             switch (cmd)
             {
                 case "/show-words":
-                    Console.WriteLine(lang("Слова текущей игры: ", "Current game words: ") + string.Join(", ", usedWords));
+                    Console.WriteLine(Resources.CurrentWords + string.Join(", ", usedWords));
                     break;
                 case "/score":
                     Console.WriteLine($"{playerName1}: {GetScore(playerName1)}, {playerName2}: {GetScore(playerName2)}");
@@ -298,7 +293,7 @@ namespace CA2_Words
                         Console.WriteLine($"{kv.Key}: {kv.Value}");
                     break;
                 default:
-                    Console.WriteLine(lang("Неизвестная команда", "Unknown command"));
+                    Console.WriteLine(Resources.UnknownCommand);
                     break;
             }
         }
