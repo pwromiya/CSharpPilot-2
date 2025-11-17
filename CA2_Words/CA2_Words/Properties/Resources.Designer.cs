@@ -133,6 +133,15 @@ namespace CA2_Words.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Error loading data. Starting with new data. Details:.
+        /// </summary>
+        internal static string ErorLoadingData {
+            get {
+                return ResourceManager.GetString("ErorLoadingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Game over!.
         /// </summary>
         internal static string GameEnd {
@@ -223,11 +232,29 @@ namespace CA2_Words.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Score between current players.
+        /// </summary>
+        internal static string ScoreMes {
+            get {
+                return ResourceManager.GetString("ScoreMes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на , you have 10 seconds to enter a word:.
         /// </summary>
         internal static string TimeWarning {
             get {
                 return ResourceManager.GetString("TimeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на --- All-Time Total Wins ---.
+        /// </summary>
+        internal static string TotalScoreMes {
+            get {
+                return ResourceManager.GetString("TotalScoreMes", resourceCulture);
             }
         }
         

@@ -1,9 +1,88 @@
 {
-  "Player1": null,
-  "Player2": null,
-  "PlayerScores": {
-    "\u0430\u0430\u0430\u0430\u0430": 1,
-    "ddd": 1,
-    "rrrrrrrrr": 1
+  "MatchScores": {
+    "\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A\u043A3": {
+      "\u04433": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "11": {
+      "11": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "\u043A\u043A\u043A": {
+      "\u043A\u043A\u043A": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "rrrr": {
+      "rrrr": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "\u043A": {
+      "\u043A\u043A": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "r": {
+      "rr": {
+        "WinsA": 0,
+        "WinsB": 2
+      }
+    },
+    "rr": {
+      "rrrrr": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "\u0432\u0432\u0432\u0432\u0432\u0432\u0432": {
+      "\u0432\u0432\u0432\u0432\u0432\u0432\u0432\u0432": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "2": {
+      "2222": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "eeeeeee": {
+      "eeeeeeeeee": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "1": {
+      "2": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "\u043A\u043A": {
+      "\u043A\u043A\u043A": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "e": {
+      "ee": {
+        "WinsA": 0,
+        "WinsB": 0
+      }
+    },
+    "igo": {
+      "rom": {
+        "WinsA": 2,
+        "WinsB": 2
+      }
+    }
   }
 }

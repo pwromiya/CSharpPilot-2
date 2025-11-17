@@ -177,4 +177,13 @@
   <data name="CommandShowWords" xml:space="preserve">
     <value>/show-words – show all words entered by both users in the current game;</value>
   </data>
+  <data name="TotalScoreMes" xml:space="preserve">
+    <value>--- All-Time Total Wins ---</value>
+  </data>
+  <data name="ScoreMes" xml:space="preserve">
+    <value>Score between current players</value>
+  </data>
+  <data name="ErorLoadingData" xml:space="preserve">
+    <value>Error loading data. Starting with new data. Details:</value>
+  </data>
 </root>

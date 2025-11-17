@@ -177,4 +177,13 @@
   <data name="CommandShowWords" xml:space="preserve">
     <value>/show-words – показать все введенные обоими пользователями слова в текущей игре;</value>
   </data>
+  <data name="TotalScoreMes" xml:space="preserve">
+    <value>--- Победы за все время ---</value>
+  </data>
+  <data name="ScoreMes" xml:space="preserve">
+    <value>Счет между текущими игроками</value>
+  </data>
+  <data name="ErorLoadingData" xml:space="preserve">
+    <value>Ошибка загрузки данных. Начинаем с новых данных. Подробности:</value>
+  </data>
 </root>
